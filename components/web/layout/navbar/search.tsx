@@ -10,7 +10,7 @@ export default function Search(){
   const searchParams = useSearchParams();
 
   return (
-    <Field className="max-w-sm">
+    <Field className="max-w-md">
       <InputGroup>
         <InputGroupInput 
           id="inline-start-input" 

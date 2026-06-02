@@ -6,6 +6,7 @@ import LogoSquare from "../../logo-square";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/lib/shopify/types";
 import Search, { SearchSkeleton } from "./search";
+import { ModeToggle } from "./mode-togle";
 
 const {SITE_NAME} = process.env
 
@@ -43,12 +44,15 @@ export async function Navbar(){
             </ul>
           ) : null}
         </div>
-        <div className="hidden justify-center md:flex md:w-1/3">
+        <div className="hidden justify-center md:flex md:w-1/3 mr-20">
           <Suspense fallback={<SearchSkeleton />}>
             <Search />
           </Suspense>
         </div>
-        <div className="flex justify-end md:w-1/3">
+        <div className="">
+          <ModeToggle />
+        </div>
+        <div className="flex justify-end md:w-1/8">
           {/* TODO FALLBACK SCELETON */}
           <Suspense>
             {/* <CartModal /> */}
