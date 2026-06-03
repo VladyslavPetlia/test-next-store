@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Menu } from "@/lib/shopify/types";
 import Search, { SearchSkeleton } from "./search";
 import { ModeToggle } from "./mode-togle";
+import CartModal from "../../cart/modal";
 
 const {SITE_NAME} = process.env
 
@@ -55,7 +56,7 @@ export async function Navbar(){
         <div className="flex justify-end md:w-1/8">
           {/* TODO FALLBACK SCELETON */}
           <Suspense>
-            {/* <CartModal /> */}
+            <CartModal />
           </Suspense>
         </div>
       </div>

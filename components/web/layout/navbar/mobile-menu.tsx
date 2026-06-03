@@ -10,11 +10,11 @@ export default function MobileMenu({menu}: {menu: Menu[]}){
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Open menu">
+        <Button variant="outline" aria-label="Open menu">
           <MenuIcon className="size-6" />
         </Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent side="left">
         <SheetHeader className="sr-only">
           <SheetTitle>Navigation Menu</SheetTitle>
           <SheetDescription>Browse categories and search products</SheetDescription>

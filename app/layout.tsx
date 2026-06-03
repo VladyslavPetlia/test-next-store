@@ -4,6 +4,8 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/web/layout/navbar";
 import { ThemeProvider } from "@/components/web/theme-provider";
+import { CartProvider } from "@/components/web/cart/cart-context";
+import { getCart } from "@/lib/shopify";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -27,6 +29,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  // Don't await the fetch, pass the Promise to the context provider
+  const cart = getCart();
+
   return (
     <html
       lang="en"
@@ -35,15 +41,17 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-          <Navbar />
-          <main>
-            {children}
-          </main>
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <CartProvider cartPromise={cart}>
+            <Navbar />
+            <main>
+              {children}
+            </main>
+          </CartProvider>
         </ThemeProvider>
       </body>
     </html>
