@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import clsx from "clsx";
 import { ShoppingCart } from "lucide-react";
 

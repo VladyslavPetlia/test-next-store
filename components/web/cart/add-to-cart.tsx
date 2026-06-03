@@ -16,11 +16,14 @@ function SubmitButton({
   availableForSale: boolean;
   selectedVariantId: string | undefined;
 }) {
-  const buttonClasses = "relative flex w-full";
 
   if (!availableForSale) {
     return (
-      <Button disabled variant="destructive" className="relative flex w-full">
+      <Button 
+        disabled 
+        variant="destructive" 
+        className="relative flex w-full py-5"
+      >
         Out Of Stock
       </Button>
     );
@@ -32,7 +35,7 @@ function SubmitButton({
         aria-label="Please select an option"
         disabled
         variant="destructive"
-        className="relative flex w-full"
+        className="relative flex w-full py-5"
       >
         <div className="absolute left-0 ml-4">
           <PlusIcon className="h-5" />
@@ -46,7 +49,7 @@ function SubmitButton({
     <Button
       aria-label="Add to cart"
       variant="outline"
-      className={clsx("relative flex w-full", {
+      className={clsx("relative flex w-full py-5 ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-blue-600 active:ring-blue-600 active:ring-2", {
         "hover:opacity-90": true,
       })}
     >

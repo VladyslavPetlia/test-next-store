@@ -1,7 +1,6 @@
 import clsx from "clsx";
 import Image from "next/image";
 import Label from "../label";
-import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function GridTileImage({
   isInteractive = true,
@@ -19,13 +18,16 @@ export function GridTileImage({
   };
 } & React.ComponentProps<typeof Image>) {
   return (
-    <Card className={clsx(
-        "group flex h-full w-full relative items-center justify-center overflow-hidden border bg-white dark:bg-black",
+    <div
+      className={clsx(
+        "group flex h-full w-full items-center justify-center overflow-hidden rounded-lg ring-1 ring-transparent bg-white hover:ring-blue-600 dark:bg-black",
         {
-          "hover:border-blue-600": isInteractive,
-          "border-blue-600": active,
-        }
-      )}>
+          relative: label,
+          "border-2 border-blue-600": active,
+          "border-neutral-200 dark:border-neutral-800": !active,
+        },
+      )}
+    >
       {props.src ? (
         <Image
           loading="eager"
@@ -36,18 +38,14 @@ export function GridTileImage({
           {...props}
         />
       ) : null}
-      <CardHeader>
-        <CardDescription>
-          {label ? (
-            <Label
-              title={label.title}
-              amount={label.amount}
-              currencyCode={label.currencyCode}
-              position={label.position}
-            />
-          ) : null}
-        </CardDescription>
-      </CardHeader>
-    </Card>
+      {label ? (
+        <Label
+          title={label.title}
+          amount={label.amount}
+          currencyCode={label.currencyCode}
+          position={label.position}
+        />
+      ) : null}
+    </div>
   );
 }

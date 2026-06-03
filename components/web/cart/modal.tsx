@@ -1,8 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import {
   Sheet,
   SheetClose,
@@ -55,7 +53,7 @@ export default function CartModal(){
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline">
+        <Button variant="outline" className="relative ring-1 ring-transparent hover:ring-blue-600">
           <OpenCart quantity={cart?.totalQuantity} />
         </Button>
       </SheetTrigger>

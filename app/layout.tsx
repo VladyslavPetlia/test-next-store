@@ -6,6 +6,8 @@ import { Navbar } from "@/components/web/layout/navbar";
 import { ThemeProvider } from "@/components/web/theme-provider";
 import { CartProvider } from "@/components/web/cart/cart-context";
 import { getCart } from "@/lib/shopify";
+import { Toaster } from "sonner";
+import { WelcomeToast } from "@/components/web/welcome-toast";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -50,6 +52,8 @@ export default function RootLayout({
             <Navbar />
             <main>
               {children}
+              <Toaster closeButton />
+              <WelcomeToast />
             </main>
           </CartProvider>
         </ThemeProvider>

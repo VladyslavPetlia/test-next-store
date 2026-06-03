@@ -1,4 +1,3 @@
-
 import { GridTileImage } from "@/components/web/grid/tile";
 import Footer from "@/components/web/layout/footer";
 import { Gallery } from "@/components/web/product/gallery";
@@ -25,33 +24,50 @@ export async function generateMetadata(props: {
   return {
     title: product.seo.title || product.title,
     description: product.seo.description || product.description,
-    robots: {
-      index: indexable,
-      follow: indexable,
-      googleBot: {
-        index: indexable,
-        follow: indexable,
-      },
+    robots: { 
+      index: indexable, 
+      follow: indexable, 
+      googleBot: { 
+        index: indexable, 
+        follow: indexable 
+      } 
     },
-    openGraph: url
-      ? {
+    openGraph: url 
+      ? { 
           images: [
-            {
-              url,
-              width,
-              height,
-              alt,
+            { url,
+              width, 
+              height, 
+              alt, 
             },
-          ],
-        }
+          ], 
+        } 
       : null,
   };
 }
 
-export default async function ProductPage(props: {
+// 1. DO NOT await params here. Pass the promise directly down.
+export default function ProductPage(props: {
   params: Promise<{ handle: string }>;
 }) {
-  const params = await props.params;
+  return (
+    <>
+      <Suspense fallback={<ProductPageSkeleton />}>
+        {/* Pass the unresolved params promise into the Suspensed component */}
+        <ProductPageContent paramsPromise={props.params} />
+      </Suspense>
+      <Footer />
+    </>
+  );
+}
+
+// 2. Await the promise INSIDE this component, which is safely wrapped in Suspense
+async function ProductPageContent({ 
+  paramsPromise 
+}: { 
+  paramsPromise: Promise<{ handle: string }> 
+}) {
+  const params = await paramsPromise; // Safe to await here!
   const product = await getProduct(params.handle);
 
   if (!product) return notFound();
@@ -64,9 +80,7 @@ export default async function ProductPage(props: {
     image: product.featuredImage.url,
     offers: {
       "@type": "AggregateOffer",
-      availability: product.availableForSale
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
+      availability: product.availableForSale ? "https://schema.org" : "https://schema.org",
       priceCurrency: product.priceRange.minVariantPrice.currencyCode,
       highPrice: product.priceRange.maxVariantPrice.amount,
       lowPrice: product.priceRange.minVariantPrice.amount,
@@ -77,18 +91,12 @@ export default async function ProductPage(props: {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
       <div className="mx-auto max-w-(--breakpoint-2xl) px-4">
         <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8 dark:border-neutral-800 dark:bg-black">
           <div className="h-full w-full basis-full lg:basis-4/6">
-            <Suspense
-              fallback={
-                <div className="relative aspect-square h-full max-h-137.5 w-full overflow-hidden" />
-              }
-            >
+            <Suspense fallback={<div className="relative aspect-square h-full max-h-137.5 w-full overflow-hidden" />}>
               <Gallery
                 images={product.images.slice(0, 5).map((image: Image) => ({
                   src: image.url,
@@ -106,14 +114,12 @@ export default async function ProductPage(props: {
         </div>
         <RelatedProducts id={product.id} />
       </div>
-      <Footer />
     </>
   );
 }
 
 async function RelatedProducts({ id }: { id: string }) {
   const relatedProducts = await getProductRecommendations(id);
-
   if (!relatedProducts.length) return null;
 
   return (
@@ -121,15 +127,8 @@ async function RelatedProducts({ id }: { id: string }) {
       <h2 className="mb-4 text-2xl font-bold">Related Products</h2>
       <ul className="flex w-full gap-4 overflow-x-auto pt-1">
         {relatedProducts.map((product) => (
-          <li
-            key={product.handle}
-            className="aspect-square w-full flex-none min-[475px]:w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/5"
-          >
-            <Link
-              className="relative h-full w-full"
-              href={`/product/${product.handle}`}
-              prefetch={true}
-            >
+          <li key={product.handle} className="aspect-square w-full flex-none min-[475px]:w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/5">
+            <Link className="relative h-full w-full" href={`/product/${product.handle}`} prefetch={true}>
               <GridTileImage
                 alt={product.title}
                 label={{
@@ -145,6 +144,21 @@ async function RelatedProducts({ id }: { id: string }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function ProductPageSkeleton() {
+  return (
+    <div className="mx-auto max-w-(--breakpoint-2xl) px-4 animate-pulse">
+      <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8 dark:border-neutral-800 dark:bg-black">
+        <div className="aspect-square h-full max-h-137.5 w-full basis-full bg-neutral-200 dark:bg-neutral-800 lg:basis-4/6 rounded" />
+        <div className="basis-full space-y-4 lg:basis-2/6 mt-4 lg:mt-0">
+          <div className="h-8 w-2/3 bg-neutral-200 dark:bg-neutral-800 rounded" />
+          <div className="h-4 w-full bg-neutral-200 dark:bg-neutral-800 rounded" />
+          <div className="h-4 w-5/6 bg-neutral-200 dark:bg-neutral-800 rounded" />
+        </div>
+      </div>
     </div>
   );
 }
