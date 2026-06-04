@@ -1,7 +1,6 @@
 import { getCollections } from "@/lib/shopify";
 import FilterList from "./filter";
 import { Suspense } from "react";
-import { Divide } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 async function CollectionList() {
