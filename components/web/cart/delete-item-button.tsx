@@ -27,7 +27,7 @@ export function DeleteItemButton({
       <Button
         type="submit"
         aria-label="Remove cart item"
-        className="h-6 w-6"
+        className="size-6 ring-1 ring-transparent hover:ring-blue-600"
       >
         <X className="mx-px h-4 w-4 text-white dark:text-black" />
       </Button>

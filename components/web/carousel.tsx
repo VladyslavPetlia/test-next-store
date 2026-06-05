@@ -41,8 +41,8 @@ export async function CarouselMain() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <CarouselPrevious className="translate-y-0" />
+        <CarouselNext className="translate-y-0" />
       </Carousel>
     </div>
   );

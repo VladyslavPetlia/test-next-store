@@ -8,6 +8,7 @@ import { Menu } from "@/lib/shopify/types";
 import Search, { SearchSkeleton } from "./search";
 import { ModeToggle } from "./mode-togle";
 import CartModal from "../../cart/modal";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const {SITE_NAME} = process.env
 
@@ -45,17 +46,16 @@ export async function Navbar(){
             </ul>
           ) : null}
         </div>
-        <div className="hidden justify-center md:flex md:w-1/3 mr-20">
+        <div className="hidden justify-center md:flex md:w-1/3">
           <Suspense fallback={<SearchSkeleton />}>
             <Search />
           </Suspense>
         </div>
-        <div className="">
+        <div className="absolute top-4.5 right-20">
           <ModeToggle />
         </div>
-        <div className="flex justify-end md:w-1/8">
-          {/* TODO FALLBACK SCELETON */}
-          <Suspense>
+        <div className="flex justify-end md:w-1/3">
+          <Suspense fallback={<Skeleton className="size-6" />}>
             <CartModal />
           </Suspense>
         </div>

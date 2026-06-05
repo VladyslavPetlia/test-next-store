@@ -1,20 +1,36 @@
-import { Button } from "@/components/ui/button";
+"use client"
+
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "@/lib/shopify/types";
 import { Menu as MenuIcon } from "lucide-react";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import Search, { SearchSkeleton } from "./search";
+import clsx from "clsx";
 
-export default function MobileMenu({menu}: {menu: Menu[]}){
+export default function MobileMenu({menu}: {menu: Menu[]}){ 
+
+  const [open, setOpen] = useState(false);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter") {
+      setOpen(false);
+    }
+  };
+  
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" aria-label="Open menu">
+        <Button 
+          className="ring-1 ring-transparent hover:ring-blue-600"
+          variant="outline"
+          aria-label="Open menu"
+        >
           <MenuIcon className="size-6" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left">
+      <SheetContent side="left" onKeyDown={handleKeyDown}>
         <SheetHeader className="sr-only">
           <SheetTitle>Navigation Menu</SheetTitle>
           <SheetDescription>Browse categories and search products</SheetDescription>
@@ -32,7 +48,7 @@ export default function MobileMenu({menu}: {menu: Menu[]}){
                   <Link
                     href={item.path}
                     prefetch={true}
-                    className="flex h-11 items-center rounded-md border border-input bg-background px-4 text-lg font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+                    className={clsx("flex h-11 mb-4 px-4 text-lg font-medium ring-1 ring-transparent hover:ring-blue-600", buttonVariants({variant: "outline"}))}
                   >
                     {item.title}
                   </Link>

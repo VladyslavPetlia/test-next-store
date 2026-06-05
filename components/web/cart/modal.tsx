@@ -57,18 +57,18 @@ export default function CartModal(){
           <OpenCart quantity={cart?.totalQuantity} />
         </Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent className="px-4">
         <SheetHeader>
           <SheetTitle asChild>
             <p className="text-lg font-semibold">My Cart</p>
           </SheetTitle>
-          <SheetDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
+          <SheetDescription className="sr-only">
+            Shoping Cart
           </SheetDescription>
         </SheetHeader>
         {!cart || cart.lines.length === 0 ? (
           <div className="mt-20 flex w-full flex-col items-center justify-center overflow-hidden">
-            <ShoppingCartIcon className="h-16" />
+            <ShoppingCartIcon className="h-8" />
             <p className="mt-6 text-center text-2xl font-bold">
               Your cart is empty.
             </p>
@@ -113,7 +113,7 @@ export default function CartModal(){
                           />
                         </div>
                         <div className="flex flex-row">
-                          <div className="relative h-16 w-16 overflow-hidden rounded-md border border-neutral-300 bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800">
+                          <div className="relative h-16 min-w-16 overflow-hidden rounded-md border border-neutral-300 bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800">
                             <Image
                               className="h-full w-full object-cover"
                               width={64}
@@ -153,7 +153,7 @@ export default function CartModal(){
                               item.cost.totalAmount.currencyCode
                             }
                           />
-                          <div className="ml-auto flex h-9 flex-row items-center rounded-full border border-neutral-200 dark:border-neutral-700">
+                          <div className="ml-auto flex h-9 flex-row items-center rounded-lg border border-neutral-200 dark:border-neutral-700">
                             <EditItemQuantityButton
                               item={item}
                               type="minus"
@@ -217,6 +217,7 @@ function CheckoutButton() {
 
   return (
     <Button
+      className="ring-1 ring-tarnsparent hover:ring-blue-600"
       variant="default"
       type="submit"
       disabled={pending}

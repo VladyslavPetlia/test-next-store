@@ -10,21 +10,23 @@ import { Button } from "@/components/ui/button";
 function SubmitButton({ type }: { type: "plus" | "minus" }) {
   return (
     <Button
+      size="icon-sm"
+      variant="ghost"
       type="submit"
       aria-label={
         type === "plus" ? "Increase item quantity" : "Reduce item quantity"
       }
       className={clsx(
-        "ease flex h-full min-w-9 max-w-9 flex-none items-center justify-center transition-all duration-200 hover:border-neutral-800 hover:opacity-80",
+        "hover:border-neutral-800 hover:opacity-80 dark:hover:border-neutral-200",
         {
           "ml-auto": type === "minus",
         },
       )}
     >
       {type === "plus" ? (
-        <PlusIcon className="h-4 w-4 dark:text-neutral-500" />
+        <PlusIcon className="h-4 w-4 dark:text-neutral-200" />
       ) : (
-        <MinusIcon className="h-4 w-4 dark:text-neutral-500" />
+        <MinusIcon className="h-4 w-4 dark:text-neutral-200" />
       )}
     </Button>
   );

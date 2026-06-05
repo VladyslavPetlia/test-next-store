@@ -1,11 +1,22 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import Footer from "@/components/web/layout/footer";
+import { Suspense } from "react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="w-full">
-        <div className="mx-8 max-w-2xl py-20 sm:mx-auto">{children}</div>
-      </div>
+      <Suspense fallback={
+          <div className="mx-8 max-w-2xl py-20 sm:mx-auto">
+            <Skeleton className="h-14 w-35 mb-4" />
+            <Skeleton className="h-50 w-full" />
+          </div>
+        }>
+        <div className="w-full">
+          <div className="mx-8 max-w-2xl py-20 sm:mx-auto">
+            {children}
+          </div>
+        </div>
+      </Suspense>
       <Footer />
     </>
   );
